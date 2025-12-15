@@ -13,6 +13,7 @@
 
 #include "Targets.h"
 
+#include "Targets/Cpu0.h"
 #include "Targets/AArch64.h"
 #include "Targets/AMDGPU.h"
 #include "Targets/ARC.h"
@@ -128,6 +129,34 @@ TargetInfo *AllocateTarget(const llvm::Triple &Triple,
 
   case llvm::Triple::lanai:
     return new LanaiTargetInfo(Triple, Opts);
+
+  case llvm::Triple::cpu0:
+    switch (os) {
+    case llvm::Triple::Linux:
+      return new LinuxTargetInfo<Cpu0TargetInfo>(Triple, Opts);
+    case llvm::Triple::RTEMS:
+      return new RTEMSTargetInfo<Cpu0TargetInfo>(Triple, Opts);
+    case llvm::Triple::FreeBSD:
+     return new FreeBSDTargetInfo<Cpu0TargetInfo>(Triple, Opts);
+    case llvm::Triple::NetBSD:
+     return new NetBSDTargetInfo<Cpu0TargetInfo>(Triple, Opts);
+    default:
+      return new Cpu0TargetInfo(Triple, Opts);
+    }
+
+  case llvm::Triple::cpu0el:
+    switch (os) {
+    case llvm::Triple::Linux:
+      return new LinuxTargetInfo<Cpu0TargetInfo>(Triple, Opts);
+    case llvm::Triple::RTEMS:
+      return new RTEMSTargetInfo<Cpu0TargetInfo>(Triple, Opts);
+    case llvm::Triple::FreeBSD:
+      return new FreeBSDTargetInfo<Cpu0TargetInfo>(Triple, Opts);
+    case llvm::Triple::NetBSD:
+      return new NetBSDTargetInfo<Cpu0TargetInfo>(Triple, Opts);
+    default:
+      return new Cpu0TargetInfo(Triple, Opts);
+    }
 
   case llvm::Triple::aarch64_32:
     if (Triple.isOSDarwin())

@@ -52,6 +52,17 @@ namespace clang {
   };
   }
 
+  /// CPU0 builtins
+  namespace Cpu0 {
+    enum {
+        LastTIBuiltin = clang::Builtin::FirstTSBuiltin-1,
+#define BUILTIN(ID, TYPE, ATTRS) BI##ID,
+#include "clang/Basic/BuiltinsCpu0.def"
+        LastTSBuiltin
+    };
+  }
+
+
   /// AArch64 builtins
   namespace AArch64 {
   enum {

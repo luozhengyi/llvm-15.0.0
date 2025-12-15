@@ -7,6 +7,7 @@
 //===----------------------------------------------------------------------===//
 
 #include "CommonArgs.h"
+#include "Arch/Cpu0.h"
 #include "Arch/AArch64.h"
 #include "Arch/ARM.h"
 #include "Arch/M68k.h"
@@ -356,6 +357,14 @@ std::string tools::getCPUName(const Driver &D, const ArgList &Args,
   switch (T.getArch()) {
   default:
     return "";
+
+  case llvm::Triple::cpu0:
+  case llvm::Triple::cpu0el: {
+    StringRef CPUName;
+    StringRef ABIName;
+    cpu0::getCpu0CPUAndABI(Args, T, CPUName, ABIName);
+    return std::string(CPUName);
+  }
 
   case llvm::Triple::aarch64:
   case llvm::Triple::aarch64_32:

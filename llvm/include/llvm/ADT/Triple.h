@@ -48,6 +48,8 @@ public:
 
     arm,            // ARM (little endian): arm, armv.*, xscale
     armeb,          // ARM (big endian): armeb
+    cpu0,           // CPU0: cpu0
+    cpu0el,         // CPU0 Little Endian: cpu0el
     aarch64,        // AArch64 (little endian): aarch64
     aarch64_be,     // AArch64 (big endian): aarch64_be
     aarch64_32,     // AArch64 (little endian) ILP32: aarch64_32
